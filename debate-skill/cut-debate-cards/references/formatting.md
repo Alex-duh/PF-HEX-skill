@@ -23,6 +23,9 @@ Name blocks the way the blockfile does: `A2 <their argument>` or `AT---<their ar
 - **Indict**: `N. [ID]---1AC Devyatkin concedes Europe's nuclearism is __short term__ and __ends in 6 months__---[X] reads !!PINK!!`
 - **Lay**: a plain declarative sentence, no codes. `The NPT is outdated and ineffective.`
 
+## Response numbering (tech)
+Every tech response tag is a Heading 4 that starts `N]` (1], 2], 3]…), in order of importance and restarting per block. Analytics are H4 too. Supporting cards under the same response are unnumbered H4s. `copy` items accept `renumber` to rewrite the leading number on copied tag lines.
+
 ## Cite (brackets everywhere)
 `Short YY` 13pt bold, then a space, then the bracket at 11pt, not bold:
 ```

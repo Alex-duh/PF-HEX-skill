@@ -300,6 +300,9 @@ class Builder:
                     self._strip_signoff(e)
             elif seen_text < 3 and not has_hl and item.get('strip_signoff', True):
                 self._strip_signoff(e)   # cite line and the URL line under it
+            rn = item.get('renumber', {})
+            if str(p._i) in rn or p._i in rn:
+                self._renumber(e, rn.get(str(p._i), rn.get(p._i)))
             if self.v and p._i in item.get('tag_paras', ()):
                 ppr = e.find(qn('w:pPr'))
                 if ppr is None:
@@ -308,6 +311,27 @@ class Builder:
             seen_text += 1
             sect.addprevious(e)
         self.first = False
+
+    LEADNUM = re.compile(r'^\s*(\[\d+\]|\(\d+\)|\d+\s*[\.\)\]:])\s*')
+
+    def _renumber(self, p_el, n):
+        """Replace any leading response number ('1.', '[2]', '3)') with 'n] ' in the paragraph's text runs."""
+        ts = [t for t in p_el.iter(qn('w:t'))]
+        full = ''.join(t.text or '' for t in ts)
+        m = self.LEADNUM.match(full)
+        cut = m.end() if m else len(full) - len(full.lstrip())
+        pos = 0
+        for t in ts:
+            txt = t.text or ''
+            if pos + len(txt) <= cut:
+                pos += len(txt); t.text = ''; continue
+            keep_from = max(0, cut - pos)
+            t.text = txt[keep_from:]
+            break
+        first = next((t for t in ts if t.text), ts[0] if ts else None)
+        if first is not None:
+            first.text = f'{n}] ' + (first.text or '')
+            first.set('{http://www.w3.org/XML/1998/namespace}space', 'preserve')
 
     def _strip_signoff(self, p_el):
         ts = list(p_el.iter(qn('w:t')))
