@@ -44,6 +44,9 @@ Then write a private **case map**, one line per contention: `uniqueness → link
 
 You can't answer an argument you can't restate. If you can't explain the link chain in two sentences, read the full card text again.
 
+## Step 1b: counter-uniqueness first
+Every block opens with counter-uniqueness evidence from the last 2 weeks (definition and rules in `references/learnings.md`). If the existing uniqueness card is newer than anything you find, move it to first. Put a status list at the top of the doc.
+
 ## Step 2: choose the responses
 Use `references/responses.md`. The default mix for one contention in TECH:
 - **1–2 offensive** responses (a link turn *or* an impact turn, never both on the same link)

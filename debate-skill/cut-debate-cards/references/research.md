@@ -20,12 +20,13 @@ The cloud sandbox shell usually has **no general internet**, so don't retry curl
 - **Government / IO**: Congressional Research Service (congress.gov), GAO, UK House of Commons Library, NATO.int, UN News / UNODA, ICAN reports, IAEA, EU Parliament think tank (EPRS).
 - **News** (free or soft paywall): AP (also syndicated on local station sites), Reuters, Guardian, Euronews, Al Jazeera, BBC, Defense News, Breaking Defense, War on the Rocks, Responsible Statecraft, 19FortyFive, The Conversation (academics writing, so quals are built in), Just Security, Lawfare.
 - Usually blocked: NYT, WSJ, FT, The Economist, Foreign Affairs (some free), Bloomberg. Look for the same reporting elsewhere.
+- AP and Reuters need per-action approval in the browser pane. Use them when they're genuinely the best source; the user approves the prompts.
 
 ## Quals
 Find them on the author page, the publication's contributor bio, the university or think-tank staff page, or LinkedIn-style bios quoted on official pages. Write what they do and why it's relevant ("Director for Nonproliferation Policy at the Arms Control Association"). If you can't find anything, use the honest minimum ("staff writer, Euronews"). Never invent a degree or title.
 
 ## Subagents (parallel, Sonnet)
-Spawn every subagent in ONE message, with `model: "sonnet"`. One subagent per carded response, or per opponent card for indicts. Usually 3–8 of them. Each gets a self-contained prompt, because subagents don't see this conversation.
+Spawn every subagent in ONE message, with `model: "sonnet"`. **Each agent uses its own browser tab** (preview_start, then pass that tabId on every call, check `location.href`, close the tab at the end). **Cards are consecutive paragraphs only, with nothing skipped.** Agents verify consecutiveness and run includes() on every paragraph before returning. One subagent per carded response, or per opponent card for indicts. Usually 3–8 of them. Each gets a self-contained prompt, because subagents don't see this conversation.
 
 ### Evidence-finder prompt (fill the brackets)
 ```
